@@ -23,10 +23,17 @@
 		<PackageReference Include="Cadmus.Seed.NdpBooks.Parts" />
 		<PackageReference Include="Cadmus.Seed.Philology.Parts" />
 		<PackageReference Include="Fusi.Antiquity" />
+		<PackageReference Include="Fusi.Api.DataServices.Mvc" />
+		<PackageReference Include="Iconclass.Api.Controllers" />
 		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
 		<PackageReference Include="Microsoft.AspNetCore.OpenApi" />
 		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" />
+		<PackageReference Include="Mol.Api.Controllers" />
+		<PackageReference Include="Mol.Import" />
+		<PackageReference Include="Mol.PgSql" />
+		<PackageReference Include="Mufi.Api.Controllers" />
 		<PackageReference Include="Newtonsoft.Json" />
+		<PackageReference Include="Pleiades.Api.Controllers" />
 		<PackageReference Include="Polly" />
 		<PackageReference Include="Proteus.Entries" />
 		<PackageReference Include="Proteus.Extras" />
@@ -39,6 +46,9 @@
 		<PackageReference Include="Serilog.Sinks.File" />
 		<PackageReference Include="Serilog.Sinks.MongoDB" />
 		<PackageReference Include="Serilog.Sinks.Postgresql.Alternative" />
+		<PackageReference Include="TaxoStore.Api.Controllers" />
+		<PackageReference Include="TaxoStore.Core" />
+		<PackageReference Include="TaxoStore.PgSql" />
 	</ItemGroup>
 
 	<ItemGroup>

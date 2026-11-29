@@ -1,14 +1,36 @@
-# Cadmus VPI
+﻿# Cadmus VPI
 
 🐋 Quick Docker image build:
 
 ```sh
 docker buildx create --use
 
-docker buildx build . --platform linux/amd64,linux/arm64 -t vedph2020/cadmus-vpi-api:1.0.1 -t vedph2020/cadmus-vpi-api:latest --push
+docker buildx build . --platform linux/amd64,linux/arm64 -t vedph2020/cadmus-vpi-api:1.1.0 -t vedph2020/cadmus-vpi-api:latest --push
 ```
 
 (replace with the current version).
+
+## Data Services
+
+The API integrates these data services (see `Fusi.Api.DataServices`), each registered with `Add...Services(config)`, which reads its options from the homonymous configuration section and its connection string from `ConnectionStrings`:
+
+| Service   | Endpoints                                  | Configuration                              | Data source                                                      |
+|-----------|--------------------------------------------|--------------------------------------------|------------------------------------------------------------------|
+| MOL       | `api/mol/...`                              | `Mol`, `ConnectionStrings:Mol`             | embedded                                                         |
+| MUFI      | `api/mufi/...`                             | `Mufi` (default `wwwroot/mufi.db`)         | embedded                                                         |
+| TaxoStore | `api/taxostore/...`                        | `TaxoStore`, `ConnectionStrings:TaxoStore` | `wwwroot/taxo/*.csv`, imported only when the database is created |
+| Iconclass | `api/iconclass/...`                        | `Iconclass`, `ConnectionStrings:Iconclass` | the [Iconclass data files](https://github.com/iconclass/data) in `Iconclass:DataDirectory` |
+| Pleiades  | `api/lookup`, `api/qsearch`, `api/places`  | `Pleiades`, `ConnectionStrings:Pleiades`   | the binary table dumps (`pleitool export`) in `Pleiades:DataDirectory`; requires PostGIS |
+
+Each service initializes in the background, independently of the others: the API starts at once, and the endpoints of a service return 503 (with `Retry-After` while initializing) until its data are ready. Seeding is idempotent: existing data are adopted, never overwritten. `StopOnInitializationFailure` is `false` for all, so that a failing service does not stop the API.
+
+- `api/data-services/status`: the status of all the data services.
+- `health`: all the health checks; `health/data`: the data services only (503 unless all are ready).
+
+In Docker:
+
+- the PostgreSQL service uses the `postgis/postgis` image, required by Pleiades (a superset of PostgreSQL, so it serves all the other databases too). If no image is available for your platform (e.g. ARM), use a PostGIS image built for it, or leave Pleiades unavailable.
+- mount the Iconclass data files at `/data/iconclass` and the Pleiades dumps at `/var/pleiades` (see `docker-compose.yml`: `./iconclass-data`, `./pleiades-data`); otherwise those services stay unavailable, while the rest of the API works.
 
 ## Facets
 

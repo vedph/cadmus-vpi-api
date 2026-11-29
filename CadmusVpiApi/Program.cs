@@ -20,6 +20,12 @@ using Microsoft.AspNetCore.Builder;
 using Cadmus.Api.Config.Services;
 using Cadmus.Api.Config;
 using Cadmus.Vpi.Services;
+using Fusi.Api.DataServices.Mvc;
+using Iconclass.Api.Controllers;
+using Mol.Api.Controllers;
+using Mufi.Api.Controllers;
+using Pleiades.Api.Controllers;
+using TaxoStore.Api.Controllers.Services;
 
 namespace CadmusVpiApi;
 
@@ -61,6 +67,33 @@ public static class Program
 
         // previewer
         services.AddSingleton(p => ServiceConfigurator.GetPreviewer(p, config));
+
+        // data services (see Fusi.Api.DataServices): each reads its options
+        // from the homonymous configuration section and connection string,
+        // and registers its repository, controllers, status, health check,
+        // and background initialization, which seeds its data when missing
+        // without blocking the startup. Each initializes independently:
+        // until its data are ready, its endpoints return 503. These calls
+        // must precede AddControllersAsServices (see Main), so that their
+        // controllers are registered as services.
+
+        // MOL (section Mol, ConnectionStrings:Mol; embedded data)
+        services.AddMolServices(config);
+
+        // MUFI (section Mufi; default wwwroot/mufi.db, embedded data)
+        services.AddMufiServices(config);
+
+        // TaxoStore (section TaxoStore, ConnectionStrings:TaxoStore; seeded
+        // from wwwroot/taxo/*.csv only when the database is created)
+        services.AddTaxoStoreServices(config);
+
+        // Iconclass (section Iconclass, ConnectionStrings:Iconclass; seeded
+        // from the data files in Iconclass:DataDirectory)
+        services.AddIconclassServices(config);
+
+        // Pleiades (section Pleiades, ConnectionStrings:Pleiades; requires
+        // PostGIS; seeded from the binary dumps in Pleiades:DataDirectory)
+        services.AddPleiadesServices(config);
     }
 
     /// <summary>
@@ -97,7 +130,9 @@ public static class Program
 
             builder.Services.AddOpenApi();
 
-            // controllers from Cadmus.Api.Controllers
+            // controllers from libraries: Cadmus.Api.Controllers(.Import); the
+            // data services (MOL, MUFI, TaxoStore, Iconclass, Pleiades) add
+            // their own controllers in ConfigureAppServices, before this call
             builder.Services.AddControllers()
                 .AddApplicationPart(typeof(ItemController).Assembly)
                 .AddApplicationPart(typeof(ThesaurusImportController).Assembly)
@@ -162,6 +197,11 @@ public static class Program
 
             // map controllers and Scalar API
             app.MapControllers();
+            // health checks: all (/health), and data services only (/health/data)
+            app.MapHealthChecks("/health");
+            app.MapDataServicesHealthChecks();
+            // status of all the data services (api/data-services/status)
+            app.MapDataServicesStatus();
             app.MapOpenApi();
             app.MapScalarApiReference(options =>
             {

@@ -3,10 +3,10 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Cadmus.Vpi.Import" Version="1.0.1" />
-    <PackageVersion Include="Cadmus.Vpi.Services" Version="1.0.1" />
-    <PackageVersion Include="Cadmus.Vpi.Api" Version="1.0.1" />
-    <PackageVersion Include="vpi-tool" Version="1.0.1" />
+    <PackageVersion Include="Cadmus.Vpi.Import" Version="1.1.0" />
+    <PackageVersion Include="Cadmus.Vpi.Services" Version="1.1.0" />
+    <PackageVersion Include="Cadmus.Vpi.Api" Version="1.1.0" />
+    <PackageVersion Include="vpi-tool" Version="1.1.0" />
     <!-- external packages -->
     <PackageVersion Include="Cadmus.Api.Config" Version="18.1.0" />
     <PackageVersion Include="Cadmus.Api.Controllers" Version="18.1.0" />
@@ -31,14 +31,21 @@
     <PackageVersion Include="Cadmus.Seed.NdpBooks.Parts" Version="18.1.0" />
     <PackageVersion Include="Cadmus.Seed.Philology.Parts" Version="18.1.0" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
+    <PackageVersion Include="Fusi.Api.DataServices.Mvc" Version="0.2.0" />
     <PackageVersion Include="Fusi.Antiquity" Version="7.0.1" />
     <PackageVersion Include="Fusi.Cli.Logging" Version="2.0.0" />
     <PackageVersion Include="Fusi.Microsoft.Extensions.Configuration.InMemoryJson" Version="6.0.0" />
+    <PackageVersion Include="Iconclass.Api.Controllers" Version="0.1.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
     <PackageVersion Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="11.0.0" />
     <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="11.0.0" />
+    <PackageVersion Include="Mol.Api.Controllers" Version="2.0.1" />
+    <PackageVersion Include="Mol.Import" Version="2.0.1" />
+    <PackageVersion Include="Mol.PgSql" Version="2.0.1" />
+    <PackageVersion Include="Mufi.Api.Controllers" Version="4.0.0" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageVersion Include="Pleiades.Api.Controllers" Version="4.2.0" />
     <PackageVersion Include="Polly" Version="8.9.1" />
     <PackageVersion Include="Proteus.Entries" Version="15.0.1" />
     <PackageVersion Include="Proteus.Extras" Version="15.0.1" />
@@ -54,6 +61,9 @@
     <PackageVersion Include="Serilog.Sinks.Postgresql.Alternative" Version="4.4.0" />
     <PackageVersion Include="Spectre.Console" Version="0.57.2" />
     <PackageVersion Include="Spectre.Console.Cli" Version="0.57.2" />
+    <PackageVersion Include="TaxoStore.Api.Controllers" Version="3.1.0" />
+    <PackageVersion Include="TaxoStore.Core" Version="3.1.0" />
+    <PackageVersion Include="TaxoStore.PgSql" Version="3.1.0" />
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
   </ItemGroup>
 </Project>

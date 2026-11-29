@@ -1,4 +1,12 @@
-# History
+﻿# History
+
+## 1.1.0
+
+- 2026-11-29: added data services, based on the shared architecture (`Fusi.Api.DataServices`): MOL (2.0.1), MUFI (4.0.0), TaxoStore (3.1.0), Iconclass (0.1.0), Pleiades (4.2.0; endpoints `api/lookup`, `api/qsearch`, `api/places`):
+  - each data service is registered with `Add...Services(config)`, reading its own configuration section and connection string (new settings sections `Mol`, `Mufi`, `TaxoStore`, `Iconclass`, `Pleiades`, and connection strings `Mol`, `TaxoStore`, `Iconclass`, `Pleiades`).
+  - each data service initializes in the background, independently: the API starts at once, and the endpoints of a service return 503 until its data are ready. `StopOnInitializationFailure` is `false` for all, so that a failing service does not stop the API.
+  - new endpoints: `api/data-services/status` (status of all the data services), `health` (all health checks), `health/data` (data services only).
+  - Docker: the PostgreSQL service uses `postgis/postgis` (required by Pleiades); added `CONNECTIONSTRINGS__TAXOSTORE`, `CONNECTIONSTRINGS__ICONCLASS`, `CONNECTIONSTRINGS__PLEIADES`; mounted `./iconclass-data` at `/data/iconclass` and `./pleiades-data` at `/var/pleiades`.
 
 ## 1.0.1
 

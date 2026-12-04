@@ -24,7 +24,6 @@ using Fusi.Api.DataServices.Mvc;
 using Iconclass.Api.Controllers;
 using Mol.Api.Controllers;
 using Mufi.Api.Controllers;
-using Pleiades.Api.Controllers;
 using TaxoStore.Api.Controllers.Services;
 
 namespace CadmusVpiApi;
@@ -90,10 +89,6 @@ public static class Program
         // Iconclass (section Iconclass, ConnectionStrings:Iconclass; seeded
         // from the data files in Iconclass:DataDirectory)
         services.AddIconclassServices(config);
-
-        // Pleiades (section Pleiades, ConnectionStrings:Pleiades; requires
-        // PostGIS; seeded from the binary dumps in Pleiades:DataDirectory)
-        services.AddPleiadesServices(config);
     }
 
     /// <summary>

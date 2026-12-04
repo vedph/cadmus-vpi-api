@@ -1,5 +1,11 @@
 ﻿# History
 
+## 1.1.1
+
+- 2026-12-04:
+  - updated packages.
+  - removed unused Pleiades data service.
+
 ## 1.1.0
 
 - 2026-11-29: added data services, based on the shared architecture (`Fusi.Api.DataServices`): MOL (2.0.1), MUFI (4.0.0), TaxoStore (3.1.0), Iconclass (0.1.0), Pleiades (4.2.0; endpoints `api/lookup`, `api/qsearch`, `api/places`):

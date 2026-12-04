@@ -33,7 +33,6 @@
 		<PackageReference Include="Mol.PgSql" />
 		<PackageReference Include="Mufi.Api.Controllers" />
 		<PackageReference Include="Newtonsoft.Json" />
-		<PackageReference Include="Pleiades.Api.Controllers" />
 		<PackageReference Include="Polly" />
 		<PackageReference Include="Proteus.Entries" />
 		<PackageReference Include="Proteus.Extras" />

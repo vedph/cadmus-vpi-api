@@ -1,5 +1,7 @@
 ﻿# History
 
+- 2026-12-15: updated packages adding security pipeline.
+
 ## 1.1.1
 
 - 2026-12-04:

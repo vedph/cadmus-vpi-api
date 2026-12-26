@@ -45,10 +45,10 @@ The list of facets is given here with their conventional groupings used in the e
     - [chronotopes](https://github.com/vedph/cadmus-general/blob/master/docs/chronotopes.md):`pub` 🚩 (publication date/place)
   - _content_
     - [fonts](https://github.com/vedph/cadmus-ndp-books/blob/master/docs/print-fonts-part.md) (BOK)
-    - [layouts](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-layouts.md):`prn` 🚩 (COD)
-    - [watermarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-watermarks.md) (COD)
+    - [layouts](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-layouts-part.md):`prn` 🚩 (COD)
+    - [watermarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-watermarks-part.md) (COD)
     - [figurative plan](https://github.com/vedph/cadmus-ndp-books/blob/master/docs/figurative-plan-part.md) (BOK) 🔗 artist narrative
-    - [decorations](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-decorations.md) (COD)
+    - [decorations](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-decorations-part.md) (COD)
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md):`inc` 🚩 (incipit)
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md):`col` 🚩 (colophon)
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md)
@@ -59,19 +59,19 @@ The list of facets is given here with their conventional groupings used in the e
   - _identity_
     - [metadata](https://github.com/vedph/cadmus-general/blob/master/docs/metadata.md)
     - [links](https://github.com/vedph/cadmus-general/blob/master/docs/pin-links.md) 🔗 print edition (+group)
-    - [shelfmarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-shelfmarks.md)
+    - [shelfmarks](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-shelfmarks-part.md)
   - _history_
     - [historical events](https://github.com/vedph/cadmus-general/blob/master/docs/historical-events.md)`pri` 🚩
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md):`hist` 🚩
   - _material_
-    - [bindings](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-bindings.md) (COD)
-    - [sheet labels](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-sheet-labels.md) (COD)
+    - [bindings](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-bindings-part.md) (COD)
+    - [sheet labels](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-sheet-labels-part.md) (COD)
     - [measurements](https://github.com/vedph/cadmus-general/blob/master/docs/physical-measurements.md):`pri`
     - [preservation states](https://github.com/vedph/cadmus-general/blob/master/docs/physical-states.md)
   - _content_
-    - [layouts](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-layouts.md):`prn` 🚩 (COD)
+    - [layouts](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-layouts-part.md):`prn` 🚩 (COD)
     - [figurative plan implementation](https://github.com/vedph/cadmus-ndp-books/blob/master/docs/figurative-plan-impl-part.md) (BOK)
-    - [edits](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-edits.md) (COD)
+    - [edits](https://github.com/vedph/cadmus-codicology/blob/master/docs/cod-edits-part.md) (COD)
   - _content_
     - [note](https://github.com/vedph/cadmus-general/blob/master/docs/note.md)
   - _references_
